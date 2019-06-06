@@ -20,7 +20,29 @@ $ sudo apt install libunwind-dev ros-kinetic-cv-bridge ros-kinetic-image-transpo
 $ cd <path/to/download>; tar xvzf <file>.tar.gz; cd <extracted/path>
 $ ./install_spinnaker.sh
 ```
+### System Requisites
+*Following [using-linux-usb3](https://www.flir.asia/globalassets/support/iis/application-notes/tan2012007-using-linux-usb3.pdf#page=3).*
+* Installing and Configuring Linux
+```bash
+# These libraries are usually packaged with Ubuntu distributions or updates.If they are not pre-installed, use the apt-get terminal command
+# Ubuntu 16.04
+$ sudo apt-get install libraw1394-11 libgtkmm-2.4-1v5 libglademm-2.4-1v5 libgtkglextmm-x11-1.2-dev libgtkglextmm-x11-1.2 libusb-1.0-0
+# 
+```
+* Configuring USBFS
+To set the maximum usbfs memory limit permanently:
+1. Open the **/etc/default/grub** file in any text editor. Find and replace:\
+``GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"``\
+with this:\
+``GRUB_CMDLINE_LINUX_DEFAULT="quiet splash usbcore.usbfs_memory_mb=1000"``
+2. Update grub with these settings:\
+``$ sudo update-grub``
+3. Reboot and test a USB 3.1 camera.
 
+If this method fails to set the memory limit, run the following command:\
+``$ sudo sh -c 'echo 1000 > /sys/module/usbcore/parameters/usbfs_memory_mb'``\
+To confirm that you have successfully updated the memory limit, run the following command:\
+``cat /sys/module/usbcore/parameters/usbfs_memory_mb``
 ### Running
 Follow the Autoware_spinnaker runtime_manager or [launch method](https://github.com/autowarefoundation/autoware/tree/master/ros/src/sensing/drivers/camera/packages/pointgrey#spinnaker).
 ### Other reference
